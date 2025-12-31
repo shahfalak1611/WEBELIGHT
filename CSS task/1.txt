@@ -1,0 +1,77 @@
+Task: Find maximum possible ways to center a div
+
+Below are many practical methods — horizontal only, vertical only, and both-axes centering. Use based on browser support and context.
+
+Assume HTML:
+
+<div class="parent">
+  <div class="child">Centered</div>
+</div>
+
+1 — Flexbox (both axes) 
+.parent { display:flex; justify-content:center; align-items:center; }
+
+2 — Grid (both axes) 
+.parent { display:grid; place-items:center; }
+
+3 — Margin auto (horizontal)
+.child { width:200px; margin:0 auto; } /* centers horizontally */
+
+4 — Absolute + transform (both axes)
+.parent { position:relative; }
+.child {
+  position:absolute;
+  left:50%; top:50%;
+  transform: translate(-50%, -50%);
+}
+
+5 — Absolute + calc (both axes, without transform)
+.child {
+  position:absolute;
+  left: calc(50% - 100px); /* half of element width */
+  top: calc(50% - 50px);   /* half of element height */
+}
+
+6 — Absolute + margin auto with inset (both axes, modern)
+.child {
+  position:absolute;
+  inset:0;          /* top/right/bottom/left: 0 */
+  margin:auto;
+  width:200px; height:100px;
+}
+
+7 — Inline-block + text-align (horizontal)
+.parent { text-align:center; }
+.child { display:inline-block; }
+
+8 — Table/table-cell method (vertical centering)
+.parent { display:table; width:100%; height:300px; }
+.child { display:table-cell; vertical-align:middle; text-align:center; }
+
+9 — Line-height (single-line text vertical center)
+.parent { height:60px; line-height:60px; text-align:center; }
+.child { display:inline-block; vertical-align:middle; line-height:normal; }
+
+
+(useful only for single-line text, not for multi-line content)
+
+10 — Flexbox with margin auto (centers one side)
+.child { margin: auto; } /* in a flex container, margin:auto will absorb free space and center */
+.parent { display:flex; height:200px; }
+
+11 — Fixed positioning (viewport center)
+.child {
+  position:fixed;
+  left:50%; top:50%;
+  transform: translate(-50%,-50%);
+}
+
+12 — CSS transforms + translate on inline element
+
+Works like method 4 but for inline elements with position: relative on parent.
+
+13 — Using place-content in Grid (both axes)
+.parent { display:grid; place-content:center; }
+
+14 — Using gap with auto margins for multi-column layouts (complex layouts)
+
